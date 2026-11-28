@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleMate - Digital Wardrobe</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2>StyleMate<span>.</span></h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#wardrobe">My Wardrobe</a>
+        <a href="#planner">Outfit Planner</a>
+        <a href="#favorites">Favorites</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR PERSONAL STYLE ASSISTANT</p>
+        <h1>Dress Better.<br><span>Feel Confident.</span></h1>
+        <p>
+            Organize your wardrobe, create beautiful outfits
+            and discover your personal style.
+        </p>
+        <a href="#wardrobe" class="btn">Explore Wardrobe</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800"
+             alt="Fashion collection">
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <h2 id="totalItems">0</h2>
+        <p>Total Clothes</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="totalFavorites">0</h2>
+        <p>Favorites</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="totalOutfits">0</h2>
+        <p>Saved Outfits</p>
+    </div>
+</section>
+
+<section class="section" id="wardrobe">
+    <div class="section-heading">
+        <div>
+            <p class="tagline">YOUR COLLECTION</p>
+            <h2>My Wardrobe</h2>
+        </div>
+        <button class="btn" onclick="openForm()">+ Add Clothes</button>
+    </div>
+
+    <div class="filters">
+        <input type="text" id="searchInput"
+               placeholder="Search clothes...">
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Tops">Tops</option>
+            <option value="Bottoms">Bottoms</option>
+            <option value="Dresses">Dresses</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Accessories">Accessories</option>
+        </select>
+    </div>
+
+    <div class="clothes-grid" id="clothesContainer"></div>
+</section>
+
+<section class="section planner" id="planner">
+    <p class="tagline">CREATE YOUR STYLE</p>
+    <h2>Outfit Planner</h2>
+    <p>Select clothes from your wardrobe and create a new look.</p>
+
+    <div class="planner-box">
+        <div class="outfit-slots">
+            <div class="outfit-slot" id="topSlot">
+                <span>👚</span>
+                <p>Top</p>
+            </div>
+
+            <div class="outfit-slot" id="bottomSlot">
+                <span>👖</span>
+                <p>Bottom</p>
+            </div>
+
+            <div class="outfit-slot" id="shoesSlot">
+                <span>👟</span>
+                <p>Shoes</p>
+            </div>
+
+            <div class="outfit-slot" id="accessoriesSlot">
+                <span>👜</span>
+                <p>Accessories</p>
+            </div>
+        </div>
+
+        <input type="text" id="outfitName"
+               placeholder="Enter outfit name">
+
+        <button class="btn" onclick="saveOutfit()">
+            Save Outfit
+        </button>
+    </div>
+
+    <h3 class="subheading">Choose Your Clothes</h3>
+    <div class="clothes-grid" id="plannerContainer"></div>
+
+    <h3 class="subheading">My Saved Outfits</h3>
+    <div class="saved-outfits" id="savedOutfits"></div>
+</section>
+
+<section class="section" id="favorites">
+    <p class="tagline">YOUR MOST-LOVED PIECES</p>
+    <h2>Favorite Clothes</h2>
+    <div class="clothes-grid" id="favoriteContainer"></div>
+</section>
+
+<div class="modal" id="addModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeForm()">×</button>
+        <h2>Add New Clothing</h2>
+
+        <form id="clothesForm">
+            <input type="text" id="clothName"
+                   placeholder="Clothing name" required>
+
+            <select id="clothCategory" required>
+                <option value="Tops">Tops</option>
+                <option value="Bottoms">Bottoms</option>
+                <option value="Dresses">Dresses</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Accessories">Accessories</option>
+            </select>
+
+            <input type="text" id="clothColor"
+                   placeholder="Clothing color">
+
+            <input type="url" id="clothImage"
+                   placeholder="Image URL (optional)">
+
+            <button type="submit" class="btn">
+                Add to Wardrobe
+            </button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <h2>StyleMate<span>.</span></h2>
+    <p>Your wardrobe, your creativity, your style.</p>
+    <p>© 2026 StyleMate. All rights reserved.</p>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
